@@ -7,7 +7,7 @@
 | Источник | Объём | Разбиение | Почему так |
 |---|---|---|---|
 | [`corpus/exercises.jsonl`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/corpus/exercises.jsonl) | 196 карточек упражнений на русском | одна карточка — один фрагмент | карточка — законченный ответ: техника, польза, противопоказания |
-| [`corpus/nutrition.md`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/corpus/nutrition.md) | правила питания Tulpar | по заголовкам, затем по абзацам | правила короткие и атомарные |
+| [`corpus/nutrition.md`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/corpus/nutrition.md) | правила питания Tulpar для клиента: норма калорий, безопасный темп, БЖУ, вода — числа из кода Tulpar | по заголовкам, затем по абзацам | правила короткие и атомарные |
 | [`corpus/who_2020_physical_activity.pdf`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/corpus/who_2020_physical_activity.pdf) | рекомендации ВОЗ 2020, 104 страницы, английский | постранично, куски по 400 символов с перекрытием 120 | номер страницы нужен для цитаты; 400 выбрано экспериментом |
 | любой `*.pdf` или `*.docx` в `corpus/` | документы тренера | абзац → строка → предложение → слово, 400 / 120 | новый документ попадает в поиск без правки кода |
 

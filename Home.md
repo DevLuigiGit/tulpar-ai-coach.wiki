@@ -26,7 +26,7 @@
 | Что проверяли | Результат | Файл |
 |---|---|---|
 | Маршрутизатор, 66 сообщений | верный маршрут 100%, опасные сообщения пойманы 100%, лишних эскалаций 0% | [`router_final_merged.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/router_final_merged.json) |
-| RAG, 56 вопросов | hit@4 86,3%, MRR 0,786; ответ дан на 92,2% вопросов, у которых ответ есть в корпусе, ключевые факты на месте в 86,3%; все 5 вопросов без ответа переданы тренеру | [`qa_final_merged.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/qa_final_merged.json) |
+| RAG, 56 вопросов | hit@4 88,2%, MRR 0,806; ответ дан на 92,2% вопросов, у которых ответ есть в корпусе, ключевые факты на месте в 86,3%; все 5 вопросов без ответа переданы тренеру | [`qa_final_merged.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/qa_final_merged.json) |
 | Валидатор Skill, 13 программ с внедрёнными ошибками | exact match 100% | [`program.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/program.json) |
 | Guardrails, 209 входящих сообщений | точность 98,6%, ложных срабатываний на 93 безобидных сообщениях — 0% | [`guardrails.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/guardrails.json) |
 | Семантический кэш, 126 пар вопросов | 0 ошибочных ответов из кэша против 16 при одном пороге косинуса | [`cache.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/cache.json) |
