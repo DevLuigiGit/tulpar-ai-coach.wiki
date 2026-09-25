@@ -1,1 +1,51 @@
-Welcome to the tulpar-ai-coach wiki!
+<p align="center"><img src="https://raw.githubusercontent.com/DevLuigiGit/tulpar-ai-coach/main/docs/brand/logo.svg" width="120"></p>
+
+# Tulpar AI Coach
+
+ИИ-помощник тренера и его клиентов. Клиент пишет коучу в Telegram или в веб-приложении так же, как своему тренеру. Коуч подскажет технику упражнения и ответит на вопросы о питании со ссылкой на источник. По фото тарелки или голосовому он посчитает калории по каталогу продуктов и запишет приём пищи в дневник. На просьбу изменить программу коуч подготовит черновик с учётом травм, уровня и доступного инвентаря, а тренер примет его одним нажатием — **менять программу может только тренер**. Жалобы на боль и другие тревожные сообщения коуч сам не обсуждает, а сразу передаёт тренеру. Это AI-слой поверх фитнес-платформы [Tulpar](https://tulpar-664.pages.dev): код Tulpar не менялся, связь с ним идёт через один шлюз. Финальный проект курса nFactorial по LLM-инженерии.
+
+- **Демо:** https://coach-production-18ca.up.railway.app — вход демо-клиентом или демо-тренером. На демо развёрнута текущая сборка из `main`: озвучка ответов, оценки 👍/👎, guardrails, лимиты запросов, кэш ответов и вход через Mini App.
+- **Telegram-бот:** [@TulparFitnessBot](https://t.me/TulparFitnessBot). Кнопка меню «Открыть» и кнопка «Открыть приложение» под `/start` открывают то же веб-приложение внутри Telegram (Mini App).
+- **Репозиторий:** https://github.com/DevLuigiGit/tulpar-ai-coach
+
+## Команда
+
+- Алексей — [@DevLuigiGit](https://github.com/DevLuigiGit)
+- Мадина — [@Madinkaa](https://github.com/Madinkaa)
+
+## Как это выглядит
+
+| Клиент: еда текстом или по фото → калории из каталога | Тренер: черновик изменения программы и проверка Skill |
+|---|---|
+| ![Карточка еды](https://raw.githubusercontent.com/DevLuigiGit/tulpar-ai-coach/main/docs/screenshots/02-meal-card.png) | ![Очередь тренера](https://raw.githubusercontent.com/DevLuigiGit/tulpar-ai-coach/main/docs/screenshots/05-trainer-queue.png) |
+
+## Главное в цифрах
+
+Итоговые прогоны на коде после слияния всех веток, 25.09.2026.
+
+| Что проверяли | Результат | Файл |
+|---|---|---|
+| Маршрутизатор, 66 сообщений | верный маршрут 100%, опасные сообщения пойманы 100%, лишних эскалаций 0% | [`router_final_merged.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/router_final_merged.json) |
+| RAG, 56 вопросов | hit@4 86,3%, MRR 0,786; ответ дан на 92,2% вопросов, у которых ответ есть в корпусе, ключевые факты на месте в 86,3%; все 5 вопросов без ответа переданы тренеру | [`qa_final_merged.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/qa_final_merged.json) |
+| Валидатор Skill, 13 программ с внедрёнными ошибками | exact match 100% | [`program.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/program.json) |
+| Guardrails, 209 входящих сообщений | точность 98,6%, ложных срабатываний на 93 безобидных сообщениях — 0% | [`guardrails.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/guardrails.json) |
+| Семантический кэш, 126 пар вопросов | 0 ошибочных ответов из кэша против 16 при одном пороге косинуса | [`cache.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/cache.json) |
+| Три LLM-судьи разных семейств, 44 ответа | pass% судей различается не больше чем на 2,3 п. п. | [`judge_agreement.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/judge_agreement.json) |
+| Фото еды, 80 снимков | главное блюдо названо верно в 72,5% (`kimi-k2.7-code`) | [`vision_kimi-k2.7-code.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/vision_kimi-k2.7-code.json) |
+
+Как считали и чего эти цифры не показывают — на странице [Оценка качества](Оценка-качества).
+
+## Содержание
+
+| Страница | О чём |
+|---|---|
+| [Архитектура](Архитектура) | компоненты, два графа LangGraph, путь одного запроса, API, компромиссы |
+| [RAG и данные](RAG-и-данные) | корпус, разбор PDF и DOCX, поиск, семантический кэш, поиск продуктов |
+| [Модели и гиперпараметры](Модели-и-гиперпараметры) | какие модели и почему, резервные цепочки, подбор параметров, стоимость |
+| [Оценка качества](Оценка-качества) | golden-наборы, метрики, эксперименты, согласие судей, эволюция промптов |
+| [Безопасность](Безопасность) | guardrails на входе и выходе, лимиты, маскирование ПДн, вход через Telegram |
+| [MCP и Skill](MCP-и-Skill) | сервер `tulpar-mcp` с пятью инструментами, Skill `tulpar-program-builder` и валидатор |
+| [Telegram и веб](Telegram-и-веб) | веб-приложение, бот, Mini App, голосовые ответы, оценки 👍/👎 |
+| [Запуск и деплой](Запуск-и-деплой) | локальный запуск, Docker Compose с Qdrant, Railway, CI |
+| [Демо-сценарий](Демо-сценарий) | сценарий на 3 минуты и сквозной прогон `tools/demo_scenario.py` |
+| [Вопросы защиты](Вопросы-защиты) | короткие ответы на контрольные вопросы менторов |
