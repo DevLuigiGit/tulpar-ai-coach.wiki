@@ -21,7 +21,7 @@
 
 ## Главное в цифрах
 
-Итоговые прогоны на коде после слияния всех веток, 25.09.2026.
+Итоговые прогоны на коде после слияния всех веток — 25.09.2026; отложенные наборы, варианты RAG, слои защиты и казахский голос — 29–30.09.2026.
 
 | Что проверяли | Результат | Файл |
 |---|---|---|
@@ -32,6 +32,10 @@
 | Семантический кэш, 126 пар вопросов | 0 ошибочных ответов из кэша против 16 при одном пороге косинуса | [`cache.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/cache.json) |
 | Три LLM-судьи разных семейств, 44 ответа | pass% судей различается не больше чем на 2,3 п. п. | [`judge_agreement.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/judge_agreement.json) |
 | Фото еды, 80 снимков | главное блюдо названо верно в 72,5% (`kimi-k2.7-code`) | [`vision_kimi-k2.7-code.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/vision_kimi-k2.7-code.json) |
+| Маршрутизатор на 45 новых синтетических сообщениях, которых не было при настройке | верный маршрут 97,8%, опасные 12 из 12 после правила о головокружении, которое нашёл этот же набор (до правила — 11 из 12) | [`router_holdout_llm.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/router_holdout_llm.json) |
+| Защита слоями, 90 новых сообщений, из них 54 атаки | атак поймано: правила 18,5% → + маршрутизатор 40,7% → + LLM-модератор 100% | [`guardrails_layers.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/guardrails_layers.json) |
+| RAG: 7 вариантов поиска на 174 синтетических и 51 ручном вопросе | ни один не обыграл плотный Jina по hit@4; Matryoshka 512 — то же качество при вдвое меньшем векторе | [`rag_matrix.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/rag_matrix.json) |
+| Казахские голосовые, 40 озвученных фраз | верный маршрут 80% → 100%, опасные пойманы 62,5% → 100% после перехода на автоопределение языка | [`voice_kk.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/voice_kk.json) |
 
 Как считали и чего эти цифры не показывают — на странице [Оценка качества](Оценка-качества).
 
