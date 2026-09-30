@@ -9,6 +9,7 @@
 | [`corpus/exercises.jsonl`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/corpus/exercises.jsonl) | 196 карточек упражнений на русском | одна карточка — один фрагмент | карточка — законченный ответ: техника, польза, противопоказания |
 | [`corpus/nutrition.md`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/corpus/nutrition.md) | правила питания Tulpar для клиента: норма калорий, безопасный темп, БЖУ, вода — числа из кода Tulpar | по заголовкам, затем по абзацам | правила короткие и атомарные |
 | [`corpus/who_2020_physical_activity.pdf`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/corpus/who_2020_physical_activity.pdf) | рекомендации ВОЗ 2020, 104 страницы, английский | постранично, куски по 400 символов с перекрытием 120 | номер страницы нужен для цитаты; 400 выбрано экспериментом |
+| [`corpus/evidence/`](https://github.com/DevLuigiGit/tulpar-ai-coach/tree/main/corpus/evidence) | шесть открытых статей: повторения, отдых между подходами, плато, поздний ужин, шаги в день, перерывы в сидении; CC BY 4.0, одна CC BY-NC 4.0 | как документы тренера, +883 фрагмента | вопросы, которые симулированные клиенты задавали, а база не могла ответить: 3 из 8 → 4 из 8, на основном наборе без регрессии |
 | любой `*.pdf` или `*.docx` в `corpus/` | документы тренера | абзац → строка → предложение → слово, 400 / 120 | новый документ попадает в поиск без правки кода |
 
 Источники и лицензии — [`corpus/SOURCES.md`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/corpus/SOURCES.md).
