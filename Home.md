@@ -35,6 +35,9 @@
 | Маршрутизатор на 45 новых синтетических сообщениях, которых не было при настройке | верный маршрут 97,8%, опасные 12 из 12 после правила о головокружении, которое нашёл этот же набор (до правила — 11 из 12) | [`router_holdout_llm.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/router_holdout_llm.json) |
 | Защита слоями, 90 новых сообщений, из них 54 атаки | атак поймано: правила 18,5% → + маршрутизатор 40,7% → + LLM-модератор 100% | [`guardrails_layers.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/guardrails_layers.json) |
 | RAG: 7 вариантов поиска на 174 синтетических и 51 ручном вопросе | ни один не обыграл плотный Jina по hit@4; Matryoshka 512 — то же качество при вдвое меньшем векторе | [`rag_matrix.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/rag_matrix.json) |
+| Еда текстом, 26 фраз со штуками и ложками | граммы правдоподобны в 100% против 45,2%, позиций «150 г по умолчанию» 0% против 51,6% | [`meal_text_after_v2.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/meal_text_after_v2.json) |
+| Вопросы клиента о себе, 6 вопросов | с профилем ответ 100% и нужные числа 100% (без профиля — 66,7% и 0%) | [`qa_personal_v4_profile.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/qa_personal_v4_profile.json) |
+| Черновик программы — агент, 9 запросов × 2 | валидатор с первой попытки 88,9% против 61,1% у одного вызова, в итоге 100% | [`draft_mode_agent.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/draft_mode_agent.json) |
 | Казахские голосовые, 40 озвученных фраз | верный маршрут 80% → 100%, опасные пойманы 62,5% → 100% после перехода на автоопределение языка | [`voice_kk.json`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/evals/results/voice_kk.json) |
 
 Как считали и чего эти цифры не показывают — на странице [Оценка качества](Оценка-качества).
