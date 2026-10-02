@@ -145,6 +145,6 @@ pypdfium2 и PyMuPDF дают почти одинаковый текст. pypdf 
 
 ## Данные клиентов
 
-- **Демо-режим** (`TULPAR_MODE=demo`, по умолчанию): демо-тренер и два демо-клиента, выгруженные из сидов Tulpar ([`fixtures/`](https://github.com/DevLuigiGit/tulpar-ai-coach/tree/main/fixtures)). Программы и дневник хранятся в самом сервисе. Реальных людей в данных нет.
+- **Демо-режим** (`TULPAR_MODE=demo`, по умолчанию): демо-тренер и два демо-клиента, выгруженные из сидов Tulpar, плюс новые клиенты со своими анкетами ([`fixtures/`](https://github.com/DevLuigiGit/tulpar-ai-coach/tree/main/fixtures)). Программы и дневник хранятся в самом сервисе. Реальных людей в данных нет.
 - **Реальный режим** (`TULPAR_MODE=tulpar`): только локальный стенд Tulpar через его API и SQL на чтение. [`config.py`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/tulpar_ai/config.py) отказывается стартовать с адресом прода.
 - **Хранилище векторов.** На проде — отдельный сервис Qdrant на Railway (приватная сеть, свой volume); локально по умолчанию встроенный Qdrant в `AI_DATA_DIR/qdrant`, он же запасной режим, если сервер недоступен. С `QDRANT_URL` тот же код работает с Qdrant-сервером: в [`docker-compose.yml`](https://github.com/DevLuigiGit/tulpar-ai-coach/blob/main/docker-compose.yml) он поднят отдельным сервисом.
